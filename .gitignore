@@ -1,1 +1,17 @@
+# Dependências e build
 node_modules
+.nuxt
+.output
+dist
+.data
+
+# Ambiente
+.env
+.env.*
+!.env.example
+
+# Sistema
+.DS_Store
+*.log
+.idea
+.vscode
