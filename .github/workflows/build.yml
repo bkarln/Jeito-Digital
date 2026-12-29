@@ -1,0 +1,26 @@
+name: Verificar build
+
+on:
+  pull_request:
+  push:
+    branches: ["main"]
+
+jobs:
+  generate:
+    name: Gerar site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Gerar site estático
+        run: npm run generate
